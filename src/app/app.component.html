@@ -1,0 +1,160 @@
+<div class="salary-calculator">
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <h1 class="title">
+        <span class="icon">💰</span>
+        Salary Calculator
+      </h1>
+      <p class="subtitle">Calculate your annual gross and net salary with tax deductions</p>
+    </div>
+
+    <!-- Input Form -->
+    <div class="form-section">
+      <div class="input-grid">
+        <div class="input-group">
+          <label for="basic">
+            <span class="label-icon">🏠</span>
+            Basic Salary
+          </label>
+          <input 
+            type="number" 
+            [(ngModel)]="basic" 
+            id="basic"
+            placeholder="Enter basic salary"
+            class="form-input"
+          >
+        </div>
+
+        <div class="input-group">
+          <label for="hra">
+            <span class="label-icon">🏢</span>
+            HRA
+          </label>
+          <input 
+            type="number" 
+            [(ngModel)]="hra" 
+            id="hra"
+            placeholder="Enter HRA amount"
+            class="form-input"
+          >
+        </div>
+
+        <div class="input-group">
+          <label for="allowance">
+            <span class="label-icon">💼</span>
+            Allowance
+          </label>
+          <input 
+            type="number" 
+            [(ngModel)]="allowance" 
+            id="allowance"
+            placeholder="Enter allowance"
+            class="form-input"
+          >
+        </div>
+
+        <div class="input-group">
+          <label for="daysWorked">
+            <span class="label-icon">📅</span>
+            Days Worked
+          </label>
+          <input 
+            type="number" 
+            [(ngModel)]="daysWorked" 
+            id="daysWorked"
+            placeholder="Days per month"
+            class="form-input"
+          >
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="button-group">
+        <button 
+          (click)="calculateSalary()" 
+          [disabled]="!isFormValid || isCalculating"
+          class="btn btn-primary"
+        >
+          <span *ngIf="!isCalculating" class="btn-content">
+            <span class="btn-icon">🧮</span>
+            Calculate Salary
+          </span>
+          <span *ngIf="isCalculating" class="btn-loading">
+            <span class="spinner"></span>
+            Calculating...
+          </span>
+        </button>
+
+        <button 
+          (click)="reset()" 
+          class="btn btn-secondary"
+          [disabled]="isCalculating"
+        >
+          <span class="btn-icon">🔄</span>
+          Reset
+        </button>
+      </div>
+    </div>
+
+    <!-- Results Section -->
+    <div class="results-section" *ngIf="showResult">
+      <h2 class="results-title">
+        <span class="results-icon">📊</span>
+        Salary Breakdown
+      </h2>
+      
+      <div class="results-grid">
+        <div class="result-card gross">
+          <div class="result-header">
+            <span class="result-icon">💵</span>
+            <span class="result-label">Gross Salary</span>
+          </div>
+          <div class="result-value">₹{{ grossSalary | number:'1.2-2' }}</div>
+          <div class="result-period">per year</div>
+        </div>
+
+        <div class="result-card tax">
+          <div class="result-header">
+            <span class="result-icon">🏛️</span>
+            <span class="result-label">Tax Amount</span>
+          </div>
+          <div class="result-value">₹{{ taxAmount | number:'1.2-2' }}</div>
+          <div class="result-period">annual tax</div>
+        </div>
+
+        <div class="result-card net">
+          <div class="result-header">
+            <span class="result-icon">💰</span>
+            <span class="result-label">Net Salary</span>
+          </div>
+          <div class="result-value">₹{{ netSalary | number:'1.2-2' }}</div>
+          <div class="result-period">take home</div>
+        </div>
+      </div>
+
+      <!-- Tax Rate Info -->
+      <div class="tax-info">
+        <h3>Tax Calculation Info</h3>
+        <div class="tax-slabs">
+          <div class="tax-slab">
+            <span class="slab-range">₹0 - ₹3,00,000</span>
+            <span class="slab-rate">0%</span>
+          </div>
+          <div class="tax-slab">
+            <span class="slab-range">₹3,00,001 - ₹5,00,000</span>
+            <span class="slab-rate">10%</span>
+          </div>
+          <div class="tax-slab">
+            <span class="slab-range">₹5,00,001 - ₹10,00,000</span>
+            <span class="slab-rate">20%</span>
+          </div>
+          <div class="tax-slab">
+            <span class="slab-range">Above ₹10,00,000</span>
+            <span class="slab-rate">30%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
